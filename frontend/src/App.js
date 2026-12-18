@@ -1,6 +1,6 @@
 import "./App.css";
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
@@ -12,6 +12,12 @@ import AdminLogin from "./components/admin/AdminLogin";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import AddResource from "./components/admin/AddResource";
 import EditResource from "./components/admin/EditResource";
+
+function ProtectedAdminRoute({ children }) {
+    return sessionStorage.getItem("adminToken")
+        ? children
+        : <Navigate to="/admin/login" replace />;
+}
 
 function App() {
     return (
@@ -30,9 +36,9 @@ function App() {
 
                 {/* Admin Pages */}
                 <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin/add-resource" element={<AddResource />} />
-                <Route path="/admin/edit-resource/:id" element={<EditResource />} />
+                <Route path="/admin/dashboard" element={<ProtectedAdminRoute><AdminDashboard /></ProtectedAdminRoute>} />
+                <Route path="/admin/add-resource" element={<ProtectedAdminRoute><AddResource /></ProtectedAdminRoute>} />
+                <Route path="/admin/edit-resource/:id" element={<ProtectedAdminRoute><EditResource /></ProtectedAdminRoute>} />
 
             </Routes>
 

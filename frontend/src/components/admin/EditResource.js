@@ -1,7 +1,19 @@
+
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
+function decodeText(value) {
+    return (value || "")
+        .replace(/&#x27;/gi, "'")
+        .replace(/&#x2F;/gi, "/")
+        .replace(/&amp;/gi, "&")
+        .replace(/&quot;/gi, '"')
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">");
+}
+
 function EditResource() {
+
     const { id } = useParams();
     const navigate = useNavigate();
 
@@ -15,11 +27,11 @@ function EditResource() {
         fetch(`http://localhost:5001/resources/${id}`)
             .then(response => response.json())
             .then(data => {
-                setTitle(data.title);
-                setCategory(data.category);
-                setDescription(data.description);
-                setContactNumber(data.contactNumber || "");
-                setWebsiteLink(data.websiteLink || "");
+                setTitle(decodeText(data.title));
+                setCategory(decodeText(data.category));
+                setDescription(decodeText(data.description));
+                setContactNumber(decodeText(data.contactNumber));
+                setWebsiteLink(decodeText(data.websiteLink));
             })
             .catch(error => console.log(error));
     }, [id]);
@@ -39,7 +51,8 @@ function EditResource() {
             const response = await fetch(`http://localhost:5001/resources/${id}`, {
                 method: "PUT",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${sessionStorage.getItem("adminToken")}`
                 },
                 body: JSON.stringify(resource)
             });
@@ -50,8 +63,9 @@ function EditResource() {
                 alert("Resource updated successfully");
                 navigate("/admin/dashboard");
             } else {
-                alert(data.error);
+                alert(data.error || "Update failed");
             }
+
         } catch (error) {
             console.log(error);
             alert("Something went wrong");
@@ -63,6 +77,7 @@ function EditResource() {
             <h1>Edit Resource</h1>
 
             <form onSubmit={updateResource}>
+
                 <input
                     type="text"
                     value={title}
@@ -71,7 +86,11 @@ function EditResource() {
                 />
                 <br /><br />
 
-                <select value={category} onChange={(e) => setCategory(e.target.value)} required>
+                <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    required
+                >
                     <option value="">Select Category</option>
                     <option value="Women's Rights">Women's Rights</option>
                     <option value="Government Schemes">Government Schemes</option>
@@ -103,9 +122,14 @@ function EditResource() {
                 <br /><br />
 
                 <button type="submit">Save Changes</button>
-                <button type="button" onClick={() => navigate("/admin/dashboard")}>
+
+                <button
+                    type="button"
+                    onClick={() => navigate("/admin/dashboard")}
+                >
                     Cancel
                 </button>
+
             </form>
         </div>
     );

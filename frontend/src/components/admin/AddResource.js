@@ -27,7 +27,8 @@ function AddResource() {
             const response = await fetch("http://localhost:5001/resources", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${sessionStorage.getItem("adminToken")}`
                 },
                 body: JSON.stringify(resource)
             });

@@ -6,10 +6,15 @@ function AdminDashboard() {
 
     const [resources, setResources] = useState([]);
     const navigate = useNavigate();
+    const token = sessionStorage.getItem("adminToken");
 
     useEffect(() => {
+        if (!token) {
+            navigate("/admin/login");
+            return;
+        }
         fetchResources();
-    }, []);
+    }, [token, navigate]);
 
     const fetchResources = async () => {
         try {
@@ -31,7 +36,10 @@ function AdminDashboard() {
                 const response = await fetch(
                     `http://localhost:5001/resources/${id}`,
                     {
-                        method: "DELETE"
+                        method: "DELETE",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
                     }
                 );
 
@@ -40,6 +48,9 @@ function AdminDashboard() {
                     setResources(
                         resources.filter(resource => resource._id !== id)
                     );
+                } else if (response.status === 401) {
+                    sessionStorage.removeItem("adminToken");
+                    navigate("/admin/login");
                 }
             } catch (error) {
                 console.log(error);

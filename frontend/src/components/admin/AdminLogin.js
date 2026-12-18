@@ -23,6 +23,7 @@ function AdminLogin() {
             const data = await response.json();
 
             if (response.ok) {
+                sessionStorage.setItem("adminToken", data.token);
                 alert("Login successful");
                 navigate("/admin/dashboard");
             } else {
