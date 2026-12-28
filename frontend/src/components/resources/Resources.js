@@ -12,7 +12,7 @@ function Resources() {
 
         const fetchResources = async () => {
             try {
-                const response = await fetch("http://localhost:5001/resources");
+                const response = await fetch("https://capstoneproject-1-hc0f.onrender.com/resources");
 
                 const data = await response.json();
 
