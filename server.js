@@ -38,13 +38,18 @@ mongoose.connect(process.env.MONGODB_URI)
     console.error("MongoDB connection failed:", err.message);
     process.exit(1);
 });
-// Enable cors at the server side. 
+
 const corsOption = {
-    origin: ['http://localhost:3000'],
+    origin: [
+        'http://localhost:3000',
+        'https://neon-otter-a6853f.netlify.app'
+    ],
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE"],
-}
+    methods: ["GET", "POST", "PUT", "DELETE"]
+};
+
 app.use(cors(corsOption));
+
 app.use((req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     next();
