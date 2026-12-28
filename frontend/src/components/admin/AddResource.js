@@ -24,7 +24,7 @@ function AddResource() {
         };
 
         try {
-            const response = await fetch("http://localhost:5001/resources", {
+            const response = await fetch("https://capstoneproject-1-hc0f.onrender.com/resources", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
