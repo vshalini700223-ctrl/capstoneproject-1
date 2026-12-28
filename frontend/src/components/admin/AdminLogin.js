@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -12,13 +13,16 @@ function AdminLogin() {
         e.preventDefault();
 
         try {
-            https://capstoneproject-1-hc0f.onrender.com/admin/login {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ email, password })
-            });
+            const response = await fetch(
+                "https://capstoneproject-1-hc0f.onrender.com/admin/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                }
+            );
 
             const data = await response.json();
 
@@ -27,8 +31,9 @@ function AdminLogin() {
                 alert("Login successful");
                 navigate("/admin/dashboard");
             } else {
-                alert(data.error);
+                alert(data.error || "Login failed");
             }
+
         } catch (error) {
             console.log(error);
             alert("Something went wrong");
