@@ -12,7 +12,7 @@ function AdminLogin() {
         e.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:5001/admin/login", {
+            https://capstoneproject-1-hc0f.onrender.com/admin/login {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
